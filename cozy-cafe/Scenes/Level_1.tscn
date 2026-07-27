@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bd4lo0qihpm7c"]
+
+[ext_resource type="PackedScene" uid="uid://dvbx660ryoqo4" path="res://Scenes/Player.tscn" id="1_vnunq"]
+[ext_resource type="PackedScene" uid="uid://c633gacbhcs43" path="res://Scenes/Customer.tscn" id="2_nw7js"]
+[ext_resource type="Script" uid="uid://7ctqpl57n6aq" path="res://Scripts/money_label.gd" id="3_nh7xm"]
+[ext_resource type="PackedScene" uid="uid://b0oqd7f0xsmll" path="res://Scenes/Coffe_Machine.tscn" id="4_nw7js"]
+
+[node name="Level 1" type="Node2D" unique_id=1712072437]
+
+[node name="Coffe Machine" parent="." unique_id=2023683219 instance=ExtResource("4_nw7js")]
+position = Vector2(865, 448)
+
+[node name="Player" parent="." unique_id=1421632007 instance=ExtResource("1_vnunq")]
+position = Vector2(808, 449)
+
+[node name="Customer" parent="." unique_id=53782442 instance=ExtResource("2_nw7js")]
+position = Vector2(546, 138)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1461587716]
+
+[node name="Money Label" type="Label" parent="CanvasLayer" unique_id=212308166]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("3_nh7xm")

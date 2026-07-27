@@ -1,0 +1,71 @@
+[gd_scene format=4 uid="uid://b0oqd7f0xsmll"]
+
+[ext_resource type="Script" uid="uid://o42wa7wegrxp" path="res://Scripts/Coffe_Machine.gd" id="1_nt6s1"]
+[ext_resource type="Texture2D" uid="uid://c4dyy8rxgvkfp" path="res://Assets/Cozy Cafe Coffee Machine.png" id="2_e0yeo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e0yeo"]
+size = Vector2(65, 47)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ab1eb"]
+texture = ExtResource("2_e0yeo")
+1:0/0 = 0
+2:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+2:10/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+1:12/0 = 0
+2:12/0 = 0
+1:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+1:17/0 = 0
+2:17/0 = 0
+3:17/0 = 0
+1:18/0 = 0
+2:18/0 = 0
+3:18/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_cl4e3"]
+sources/0 = SubResource("TileSetAtlasSource_ab1eb")
+
+[node name="Coffe Machine" type="Area2D" unique_id=2023683219]
+script = ExtResource("1_nt6s1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1366407212]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=757438097]
+position = Vector2(-0.5, -2.5)
+shape = SubResource("RectangleShape2D_e0yeo")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1318041466]
+tile_map_data = PackedByteArray("AAD///7/AAABABAAAAD/////AAABABEAAAD//wAAAAABABIAAAAAAP7/AAACABAAAAAAAP//AAACABEAAAAAAAAAAAACABIAAAABAP7/AAADABAAAAABAP//AAADABEAAAABAAAAAAADABIAAAA=")
+tile_set = SubResource("TileSet_cl4e3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
