@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://big36dud75ipb" path="res://Scripts/Player.gd" id="1_xhfnw"]
 [ext_resource type="Texture2D" uid="uid://ro8v5cynojdy" path="res://Assets/document_1.png" id="2_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://c4dyy8rxgvkfp" path="res://Assets/Cozy Cafe Coffee Machine.png" id="3_gntrk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kpjcp"]
 radius = 17.0
@@ -63,3 +64,14 @@ shape = SubResource("RectangleShape2D_kne1u")
 position = Vector2(-8, -9)
 tile_map_data = PackedByteArray("AAD///7/AAABAAAAAAD/////AAABAAEAAAD//wAAAAABAAIAAAD//wEAAAABAAMAAAD//wIAAAABAAQAAAAAAP7/AAACAAAAAAAAAP//AAACAAEAAAAAAAAAAAACAAIAAAAAAAEAAAACAAMAAAAAAAIAAAACAAQAAAABAP//AAADAAEAAAABAAAAAAADAAIAAAABAAEAAAADAAMAAAABAAIAAAADAAQAAAA=")
 tile_set = SubResource("TileSet_dewec")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=885681745]
+zoom = Vector2(2, 2)
+
+[node name="HeldItemIcon" type="Sprite2D" parent="." unique_id=1012730442]
+visible = false
+position = Vector2(0, -49.125)
+scale = Vector2(0.4736837, 0.5108695)
+texture = ExtResource("3_gntrk")
+region_enabled = true
+region_rect = Rect2(27.763874, 179.67732, 19.388187, 23.562119)

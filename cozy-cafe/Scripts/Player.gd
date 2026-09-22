@@ -4,8 +4,14 @@ var speed = 200
 
 var near_customer = null
 var near_coffee_machine = null
+var near_pastries = null
 
-var has_coffee = false
+@onready var held_item_icon = $HeldItemIcon
+
+
+func _ready():
+	held_item_icon.visible = false
+
 
 func _physics_process(delta):
 
@@ -24,16 +30,22 @@ func _physics_process(delta):
 		direction.y -= 1
 
 	velocity = direction.normalized() * speed
+
 	move_and_slide()
+
 
 	if Input.is_action_just_pressed("interact"):
 
-		# Collect coffee
-		if near_coffee_machine != null and !has_coffee:
-			has_coffee = true
-			print("Coffee collected")
+		# Coffee machine
+		if near_coffee_machine != null:
+			near_coffee_machine.open_coffee_menu()
+			return
 
-		# Give coffee to customer
-		elif near_customer != null and has_coffee:
-			has_coffee = false
+		# Pastry stand
+		if near_pastries != null:
+			near_pastries.open_pastries_menu()
+			return
+
+		# Customer
+		if near_customer != null:
 			near_customer.interact()

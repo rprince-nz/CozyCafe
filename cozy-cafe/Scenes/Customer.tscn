@@ -49,10 +49,12 @@ script = ExtResource("1_4y7ah")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=496288528]
 
 [node name="Label" type="Label" parent="." unique_id=1341671987]
-offset_left = -20.0
+z_index = 1
+offset_left = -26.0
 offset_top = -63.0
-offset_right = 20.0
+offset_right = 27.0
 offset_bottom = -40.0
+theme_override_font_sizes/font_size = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=814649492]
 shape = SubResource("CapsuleShape2D_0n5xi")
